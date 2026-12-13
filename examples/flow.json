@@ -1,0 +1,142 @@
+[
+  {
+    "action": "enroll",
+    "body": {
+      "farm": "Sol",
+      "country": "BR",
+      "altitude": 1430,
+      "certified": true
+    },
+    "expect": {
+      "country": "BR"
+    }
+  },
+  {
+    "action": "translate",
+    "body": {
+      "translation": "PT",
+      "locale": "pt",
+      "spelling": "Fazenda São Sol",
+      "farm": "Sol",
+      "approved": true
+    },
+    "expect": {
+      "folded": "fazendasaosol"
+    }
+  },
+  {
+    "action": "offer_lot",
+    "body": {
+      "lot": "L4",
+      "farm": "Sol",
+      "process": "washed",
+      "grade": 91,
+      "packs": 1
+    },
+    "expect": {
+      "sent": 0
+    }
+  },
+  {
+    "action": "offer_lot",
+    "body": {
+      "lot": "L5",
+      "farm": "Sol",
+      "process": "washed",
+      "grade": 86,
+      "packs": 3
+    },
+    "expect": {
+      "sent": 0
+    }
+  },
+  {
+    "action": "seek",
+    "body": {
+      "search": "Q",
+      "locale": "pt",
+      "term": "sao sol",
+      "process": "washed",
+      "meters": 1500
+    },
+    "expect": {
+      "choices": [
+        "L4",
+        "L5"
+      ]
+    }
+  },
+  {
+    "action": "reserve",
+    "body": {
+      "parcel": "P",
+      "search": "Q",
+      "lot": "L4",
+      "buyer": "Lin"
+    },
+    "expect": {
+      "remaining": 0
+    }
+  },
+  {
+    "action": "reserve",
+    "body": {
+      "parcel": "P2",
+      "search": "Q",
+      "lot": "L4",
+      "buyer": "Liu"
+    },
+    "error": "resample"
+  },
+  {
+    "action": "seek",
+    "body": {
+      "search": "Q",
+      "locale": "pt",
+      "term": "sao sol",
+      "process": "washed",
+      "meters": 1500
+    },
+    "expect": {
+      "choices": [
+        "L5"
+      ]
+    }
+  },
+  {
+    "action": "translate",
+    "body": {
+      "translation": "PT",
+      "locale": "pt",
+      "spelling": "Fazenda São Sol",
+      "farm": "Sol",
+      "approved": false
+    },
+    "expect": {
+      "approved": false
+    }
+  },
+  {
+    "action": "reserve",
+    "body": {
+      "parcel": "P3",
+      "search": "Q",
+      "lot": "L5",
+      "buyer": "Lin"
+    },
+    "error": "translation_changed"
+  },
+  {
+    "action": "seek",
+    "body": {
+      "search": "Q",
+      "locale": "pt",
+      "term": "sao sol",
+      "process": "washed",
+      "meters": 1500
+    },
+    "expect": {
+      "choices": []
+    }
+  }
+]
